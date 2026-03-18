@@ -1,0 +1,10 @@
+.DS_Store
+.Rhistory
+
+# Local preview artifacts
+site-qr.png
+index_副本.html
+
+# macOS / temp
+*.swp
+*.tmp

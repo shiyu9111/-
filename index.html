@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>预测模型网页计算器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Prediction Calculator Studio</p>
+          <h1 id="app-title">预测模型网页计算器</h1>
+          <p id="app-subtitle" class="hero-subtitle">
+            参考动态列线图结构搭建，可替换为你的真实模型系数与变量定义。
+          </p>
+        </div>
+        <div class="hero-badge" id="model-badge">演示版</div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel input-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">输入参数</p>
+              <h2>病例信息录入</h2>
+            </div>
+            <button class="secondary-button" id="reset-button" type="button">
+              重置
+            </button>
+          </div>
+
+          <form id="calculator-form" class="calculator-form"></form>
+
+          <div class="form-actions">
+            <button class="primary-button" id="predict-button" type="button">
+              计算风险
+            </button>
+          </div>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-header results-header">
+            <div>
+              <p class="panel-kicker">结果输出</p>
+              <h2 id="result-title">图形摘要</h2>
+            </div>
+            <div class="score-pill">
+              <span>预测概率</span>
+              <strong id="headline-probability">--</strong>
+            </div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="结果标签">
+            <button class="tab active" data-tab="graphical" type="button">
+              图形摘要
+            </button>
+            <button class="tab" data-tab="numerical" type="button">
+              数值摘要
+            </button>
+            <button class="tab" data-tab="model" type="button">
+              模型摘要
+            </button>
+          </div>
+
+          <section class="tab-panel active" data-panel="graphical">
+            <div class="summary-cards">
+              <article class="summary-card">
+                <span>风险分层</span>
+                <strong id="risk-level">待计算</strong>
+                <p id="risk-description">录入参数后自动显示模型判定。</p>
+              </article>
+              <article class="summary-card">
+                <span>线性预测值</span>
+                <strong id="linear-predictor">--</strong>
+                <p>用于反映各变量叠加后的总体风险强度。</p>
+              </article>
+              <article class="summary-card">
+                <span>总贡献分</span>
+                <strong id="total-points">--</strong>
+                <p>按各变量贡献绝对值缩放，便于临床解释。</p>
+              </article>
+            </div>
+
+            <div class="risk-meter-card">
+              <div class="risk-meter-meta">
+                <span>风险指针</span>
+                <strong id="meter-percent">0%</strong>
+              </div>
+              <div class="risk-meter">
+                <div class="risk-meter-bar" id="risk-meter-bar"></div>
+              </div>
+              <div class="risk-meter-scale">
+                <span>低风险</span>
+                <span>中风险</span>
+                <span>高风险</span>
+              </div>
+            </div>
+
+            <div class="contribution-card">
+              <div class="block-header">
+                <h3>变量贡献图</h3>
+                <p>借鉴动态列线图的可解释输出，展示每个变量对预测的方向和强度。</p>
+              </div>
+              <div id="contribution-chart" class="contribution-chart"></div>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-panel="numerical">
+            <div class="detail-grid">
+              <article class="detail-card">
+                <span>预测结果</span>
+                <strong id="numerical-prediction">--</strong>
+                <p id="numerical-summary-text">
+                  这里会输出预测概率、风险分层和关键解释。
+                </p>
+              </article>
+              <article class="detail-card">
+                <span>方程形式</span>
+                <strong id="equation-name">Logistic</strong>
+                <p id="equation-preview">等待模型配置加载。</p>
+              </article>
+            </div>
+
+            <div class="table-card">
+              <div class="block-header">
+                <h3>变量明细</h3>
+                <p>展示输入值、编码值以及在模型中的贡献。</p>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>变量</th>
+                      <th>输入</th>
+                      <th>编码</th>
+                      <th>贡献</th>
+                    </tr>
+                  </thead>
+                  <tbody id="numerical-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section class="tab-panel" data-panel="model">
+            <div class="model-grid">
+              <article class="detail-card">
+                <span>模型信息</span>
+                <strong id="model-name">待配置</strong>
+                <p id="model-description">在 `model-config.js` 中填入你的模型说明。</p>
+              </article>
+              <article class="detail-card">
+                <span>适用对象</span>
+                <strong id="target-population">待配置</strong>
+                <p id="outcome-label">在 `model-config.js` 中定义预测结局。</p>
+              </article>
+            </div>
+
+            <div class="table-card">
+              <div class="block-header">
+                <h3>系数摘要</h3>
+                <p>用于核对网页端公式是否与统计模型一致。</p>
+              </div>
+              <div id="coefficient-list" class="coefficient-list"></div>
+            </div>
+
+            <div class="note-card" id="model-notes"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="model-config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
